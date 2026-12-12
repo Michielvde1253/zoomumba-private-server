@@ -53,6 +53,8 @@ class SiteConfig:
     cdn_host: str
     is_https: bool
     swf_suffix: str
+    site_layout: str
+    site_background_color: str
 
 
 def _strip_scheme(url):
@@ -70,4 +72,6 @@ def get_site_config(request):
         cdn_host=_strip_scheme(assets_url) + "/assets",
         is_https=urlparse(server_url).scheme == "https",
         swf_suffix="-DEBUG" if local_dev_mode() else "",
+        site_layout= os.getenv("SITE_EVENT_LAYOUT") + "/" if os.getenv("SITE_EVENT_LAYOUT") else "",
+        site_background_color= "#" + os.getenv("SITE_BACKGROUND_COLOR") if os.getenv("SITE_BACKGROUND_COLOR") else ""
     )

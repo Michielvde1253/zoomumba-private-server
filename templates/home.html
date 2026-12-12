@@ -17,6 +17,15 @@
         <script src="{{ SITE.assets_url }}/templates/styles/AC_RunActiveContent.js" type="text/javascript"></script>
                         <link href="{{ SITE.assets_url }}/templates/styles/sas-0.10.5.css" media="screen" rel="stylesheet" type="text/css"/>
 
+        {% if SITE.site_background_color %}
+        <style>
+        html, body {
+            background-color: {{SITE.site_background_color}};
+        }
+        </style>
+        {% endif %}
+
+
         <script type="text/javascript">
         
         	var selectLang = false;
@@ -90,23 +99,23 @@
         }
 
         #zoo_extHomeLeftContent {
-        	background: url("{{ SITE.assets_url }}/assets/img/global/bg_ext_left.jpg?__cv=d5b64979e0ada2df4af88226c7430500") no-repeat scroll right top transparent;
+        	background: url("{{ SITE.assets_url }}/assets/img/global/{{SITE.site_layout}}bg_ext_left.jpg?__cv=d5b64979e0ada2df4af88226c7430500") no-repeat scroll right top transparent;
                     }
 
         #zoo_extHomeCenterContent {
-        	background: url("{{ SITE.assets_url }}/assets/img/global/bg_ext_center.jpg?__cv=187ed811614b754aaded21bcc092e300") no-repeat scroll 0% 0%;
+        	background: url("{{ SITE.assets_url }}/assets/img/global/{{SITE.site_layout}}bg_ext_center.jpg?__cv=187ed811614b754aaded21bcc092e300") no-repeat scroll 0% 0%;
                     }
 
         #zoo_extHomeLayerCenterContent {
-            background: url("{{ SITE.assets_url }}/assets/img/global/bg_ext_layer_center.jpg?__cv=c020519c01846e28b0ed0f3271012700") no-repeat scroll 0 0 transparent;
+            background: url("{{ SITE.assets_url }}/assets/img/global/{{SITE.site_layout}}bg_ext_layer_center.jpg?__cv=c020519c01846e28b0ed0f3271012700") no-repeat scroll 0 0 transparent;
         }
 
         #zoo_extHomeRightContent {
-        	background: url("{{ SITE.assets_url }}/assets/img/global/bg_ext_right.jpg?__cv=9a94c60bc8448199721d3c0e72fdf800") no-repeat scroll left top transparent;
+        	background: url("{{ SITE.assets_url }}/assets/img/global/{{SITE.site_layout}}bg_ext_right.jpg?__cv=9a94c60bc8448199721d3c0e72fdf800") no-repeat scroll left top transparent;
                     }
 
         #zoo_regCenter:hover {
-        	background: url("{{ SITE.assets_url }}/assets/img/global/register_hover.png?__cv=4112bd9898aa4378fb1b4605f3afa100");
+        	background: url("{{ SITE.assets_url }}/assets/img/global/{{SITE.site_layout}}register_hover.png?__cv=4112bd9898aa4378fb1b4605f3afa100");
         }
 
         #zoo_extSubline {
@@ -114,11 +123,11 @@
                     }
 
         #zoo_extBoardLink:hover {
-        	background: url("{{ SITE.assets_url }}/assets/img/global/btn/btn_ext_right_hov.png?__cv=e94a191363f4d16a1ee1b80430aba900") no-repeat;
+        	background: url("{{ SITE.assets_url }}/assets/img/global/{{SITE.site_layout}}btn/btn_ext_right_hov.png?__cv=e94a191363f4d16a1ee1b80430aba900") no-repeat;
         }
 
         #zoo_extGameTour:hover {
-        	background: url("{{ SITE.assets_url }}/assets/img/global/btn/btn_ext_left_hov.png?__cv=a8843dd88104deac5fcae34f266e1200") no-repeat;
+        	background: url("{{ SITE.assets_url }}/assets/img/global/{{SITE.site_layout}}btn/btn_ext_left_hov.png?__cv=a8843dd88104deac5fcae34f266e1200") no-repeat;
         }
 
         #zoo_extGameTourText {
@@ -454,9 +463,9 @@
         <script type="text/javascript">
         var imageList = new Array();
         imageList.push("{{ SITE.assets_url }}/assets/img/global/btn/btn_reg_login_hov.png?__cv=b3fb9d87cc683b9541ff3893468cb100");
-        imageList.push("{{ SITE.assets_url }}/assets/img/global/register_hover.png?__cv=4112bd9898aa4378fb1b4605f3afa100");
-        imageList.push("{{ SITE.assets_url }}/assets/img/global/btn/btn_ext_right_hov.png?__cv=e94a191363f4d16a1ee1b80430aba900");
-        imageList.push("{{ SITE.assets_url }}/assets/img/global/btn/btn_ext_left_hov.png?__cv=a8843dd88104deac5fcae34f266e1200");
+        imageList.push("{{ SITE.assets_url }}/assets/img/global/{{SITE.site_layout}}register_hover.png?__cv=4112bd9898aa4378fb1b4605f3afa100");
+        imageList.push("{{ SITE.assets_url }}/assets/img/global/{{SITE.site_layout}}btn/btn_ext_right_hov.png?__cv=e94a191363f4d16a1ee1b80430aba900");
+        imageList.push("{{ SITE.assets_url }}/assets/img/global/{{SITE.site_layout}}btn/btn_ext_left_hov.png?__cv=a8843dd88104deac5fcae34f266e1200");
         imageList.push("{{ SITE.assets_url }}/assets/img/{{LOCALE}}/btn/submit_hover.png?__cv=2da46a082966fefeed806827c23bd000");
         imageList.push("{{ SITE.assets_url }}/assets/img/{{LOCALE}}/btn/back_hover.png?__cv=3224e459b1171f2c50c23f9139994700");
         imageList.push("{{ SITE.assets_url }}/assets/img/{{LOCALE}}/btn/btn_next_hover.png?__cv=8a4138198a73a3785ea63a2848215b00");
@@ -494,6 +503,31 @@ var lplocaleMEB   = 'CA';
 </script>
 </head>
     <body> 
+<div id="testServerNotice" style="
+    position: relative;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 10px 40px 10px 16px;
+    background: #fff3cd;
+    color: #664d03;
+    border-bottom: 1px solid #ffe69c;
+    font: 14px/1.4 Arial, Helvetica, sans-serif;
+    text-align: center;
+">
+   <strong>This is a test server.</strong> Keep in mind that progress will likely be reset later. For more information, please visit our Discord server at <a href="https://discord.gg/ukC5bEnqaC" target="_blank" rel="noopener noreferrer">https://discord.gg/ukC5bEnqaC</a>.
+   <button type="button" aria-label="Close" onclick="document.getElementById('testServerNotice').style.display='none';" style="
+       position: absolute;
+       top: 50%;
+       right: 12px;
+       transform: translateY(-50%);
+       background: none;
+       border: none;
+       color: inherit;
+       font-size: 20px;
+       line-height: 1;
+       cursor: pointer;
+   ">&times;</button>
+</div>
 <!-- affiliateStartTag -->
         <div id="page"><form id="bgc_sasform_config">
   <input type="hidden" name="placeholder" value="login">

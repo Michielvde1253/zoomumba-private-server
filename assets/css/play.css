@@ -27,17 +27,17 @@ img {
 body {
   font: 12px Arial, sans-serif;
   font-weight: bold;
-  background-color: #70b558;
+  background-color: #9fd4e6;
 }
 
 .footer {
   position: absolute;
   text-align: center;
   font-size: 11px;
+  color: #c6a16d;
 }
 
 .footer #gl_footer a {
-  color: black;
   text-decoration: none;
 }
 
@@ -50,19 +50,19 @@ body {
 }
 
 .internalHome .frame-bg-left {
-  background-image: url(.././img/global/bg_game_left.png);
+  background-image: url(.././img/global/xmas2012/bg_game_left.png);
   background-position: top right;
   background-repeat: no-repeat;
   width: 50%;
 }
 
 .internalHome .frame-bg-center {
-  background-image: url(.././img/en/bg_game_frame.png);
+  background-image: url(.././img/en/bg_game_frame_xmas.png);
   background-repeat: no-repeat;
 }
 
 .internalHome .frame-bg-right {
-  background-image: url(.././img/global/bg_game_right.png);
+  background-image: url(.././img/global/xmas2012//bg_game_right.png);
   background-position: top left;
   background-repeat: no-repeat;
   width: 50%;

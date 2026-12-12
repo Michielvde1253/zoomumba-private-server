@@ -73,6 +73,7 @@ available_commands = {
     "quest.sQ": handle_questStart,
     "quest.cQ": handle_questCancel,
     "quest.gR": handle_questGetReward,
+    "boardgame.get": handle_boardgameGet,
 }
 
 #########################
@@ -398,6 +399,9 @@ def handle_request():
     initial_json_data = copy.deepcopy(json_data) # Make a copy so we can compare differences later (probably not very efficient but should do for now)
     config_data = configUtils.get_config() # Loaded once, shared between requests
 
+    if "events" in json_data:
+        del json_data["events"]
+
     total_response = {}
     total_response["callstack"] = {}
     obj = {}
@@ -410,6 +414,9 @@ def handle_request():
 
     # Send server time
     obj["sData"] = {"time": int(time.time())}
+
+    # Send events
+    obj["events"] = config_data["events"]
 
     # Handle commands
     for call in callstack:
@@ -518,4 +525,4 @@ def error_response(code):
 
 if __name__ == '__main__':
     print(" [+] Running server...")
-    app.run(host=host, port=port, debug=False)
+    app.run(host=host, port=port, debug=True)

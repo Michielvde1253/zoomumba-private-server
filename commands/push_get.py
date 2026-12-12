@@ -35,7 +35,6 @@ def handle_pushGet(request, user_id, obj, json_data, config_data):
     obj["animals"] = json_data["animals"]
     obj["cinema"] = json_data["cinema"]
     obj["collItems"] = json_data["collItems"]
-    obj["events"] = json_data["events"]
     obj["fObj"] = {}
     obj["fObj"]["cages"] = json_data["fObj"]["cages"][current_field_id]
     obj["gObj"] = json_data["gObj"]

@@ -340410,16 +340410,16 @@
     }
   },
   "events": {
-    "49": {
-      "eventId": "49",
-      "eventName": "thanksGiving2013",
-      "description": "Thanksgiving Event 2013",
-      "startDate": "1604574000",
-      "endDate": "1606820400",
+    "999": {
+      "eventId": "999",
+      "eventName": "winter2016",
+      "description": "Winter Boardgame 2016",
+      "startDate": "1796734713",
+      "endDate": "1799881199",
       "displayTimer": "0",
       "affiliateId": "-1",
       "locale": "all",
-      "affectedActions": "{}"
+      "affectedActions": "{\r\n  \"theme\":{\r\n      \"music\":\"xmas2013_music.mp3\",\r\n      \"background\":\"background_winter.swf\",\r\n      \"roadtheme\":\"winter\"\r\n   },\r\n  \"cages\":{\r\n     \"13\":{\r\n        \"bg\":1,\r\n        \"buyable\":1,\r\n        \"mbuyable\":1\r\n     },\r\n     \"20\":{\r\n        \"bg\":1,\r\n        \"buyable\":1,\r\n        \"mbuyable\":1\r\n     },\r\n     \"28\":{\r\n        \"bg\":1,\r\n        \"buyable\":1,\r\n        \"mbuyable\":1\r\n     },\r\n     \"42\":{\r\n        \"bg\":1,\r\n        \"buyable\":1,\r\n        \"mbuyable\":1\r\n     },\r\n     \"55\":{\r\n        \"bg\":1,\r\n        \"buyable\":1,\r\n        \"mbuyable\":1\r\n     }\r\n  },\r\n  \"decos\":{\r\n     \"90\":{\r\n        \"bg\":1,\r\n        \"buyable\":1,\r\n        \"mbuyable\":1\r\n     },\r\n     \"84\":{\r\n        \"bg\":1,\r\n        \"buyable\":1,\r\n        \"mbuyable\":1\r\n     },\r\n     \"89\":{\r\n        \"bg\":1,\r\n        \"buyable\":1,\r\n        \"mbuyable\":1\r\n     },\r\n     \"88\":{\r\n        \"bg\":1,\r\n        \"buyable\":1,\r\n        \"mbuyable\":1\r\n     },\r\n     \"92\":{\r\n        \"bg\":1,\r\n        \"buyable\":1,\r\n        \"mbuyable\":1\r\n     },\r\n     \"91\":{\r\n        \"bg\":1,\r\n        \"buyable\":1,\r\n        \"mbuyable\":1\r\n     },\r\n     \"85\":{\r\n        \"bg\":1,\r\n        \"buyable\":1,\r\n        \"mbuyable\":1\r\n     },\r\n     \"86\":{\r\n        \"bg\":1,\r\n        \"buyable\":1,\r\n        \"mbuyable\":1\r\n     },\r\n     \"87\":{\r\n        \"bg\":1,\r\n        \"buyable\":1,\r\n        \"mbuyable\":1\r\n     },\r\n     \"145\":{\r\n        \"bg\":1,\r\n        \"buyable\":1,\r\n        \"mbuyable\":1\r\n     },\r\n     \"146\":{\r\n        \"bg\":1,\r\n        \"buyable\":1,\r\n        \"mbuyable\":1\r\n     },\r\n     \"147\":{\r\n        \"bg\":1,\r\n        \"buyable\":1,\r\n        \"mbuyable\":1\r\n     },\r\n     \"148\":{\r\n        \"bg\":1,\r\n        \"buyable\":1,\r\n        \"mbuyable\":1\r\n     },\r\n     \"43\":{\r\n        \"bg\":1,\r\n        \"buyable\":1,\r\n        \"mbuyable\":1\r\n     },\r\n     \"41\":{\r\n        \"bg\":1,\r\n        \"buyable\":1,\r\n        \"mbuyable\":1\r\n     },\r\n     \"42\":{\r\n        \"bg\":1,\r\n        \"buyable\":1,\r\n        \"mbuyable\":1\r\n     },\r\n     \"107\":{\r\n        \"bg\":1,\r\n        \"buyable\":1,\r\n        \"mbuyable\":1\r\n     },\r\n     \"341\":{\r\n        \"bg\":1,\r\n        \"buyable\":1,\r\n        \"mbuyable\":1\r\n     },\r\n     \"342\":{\r\n        \"bg\":1,\r\n        \"buyable\":1,\r\n        \"mbuyable\":1\r\n     },\r\n     \"343\":{\r\n        \"bg\":1,\r\n        \"buyable\":1,\r\n        \"mbuyable\":1\r\n     },\r\n     \"344\":{\r\n        \"bg\":1,\r\n        \"buyable\":1,\r\n        \"mbuyable\":1\r\n     }\r\n  },\r\n  \"stores\":{\r\n     \"22\":{\r\n        \"bg\":1,\r\n        \"buyable\":1,\r\n        \"mbuyable\":1\r\n     },\r\n     \"23\":{\r\n        \"bg\":1,\r\n        \"buyable\":1,\r\n        \"mbuyable\":1\r\n     },\r\n     \"70\":{\r\n        \"bg\":1,\r\n        \"buyable\":1,\r\n        \"mbuyable\":1\r\n     },\r\n     \"71\":{\r\n        \"bg\":1,\r\n        \"buyable\":1,\r\n        \"mbuyable\":1\r\n     },\r\n     \"83\":{\r\n        \"bg\":1,\r\n        \"buyable\":1,\r\n        \"mbuyable\":1\r\n     },\r\n     \"84\":{\r\n        \"bg\":1,\r\n        \"buyable\":1,\r\n        \"mbuyable\":1\r\n     },\r\n     \"37\":{\r\n        \"bg\":1,\r\n        \"buyable\":1,\r\n        \"mbuyable\":1\r\n     },\r\n     \"50\":{\r\n        \"bg\":1,\r\n        \"buyable\":1,\r\n        \"mbuyable\":1\r\n     },\r\n     \"44\":{\r\n        \"bg\":1,\r\n        \"buyable\":1,\r\n        \"mbuyable\":1\r\n     },\r\n     \"46\":{\r\n        \"bg\":1,\r\n        \"buyable\":1,\r\n        \"mbuyable\":1\r\n     },\r\n     \"47\":{\r\n        \"bg\":1,\r\n        \"buyable\":1,\r\n        \"mbuyable\":1\r\n     },\r\n     \"48\":{\r\n        \"bg\":1,\r\n        \"buyable\":1,\r\n        \"mbuyable\":1\r\n     },\r\n     \"49\":{\r\n        \"bg\":1,\r\n        \"buyable\":1,\r\n        \"mbuyable\":1\r\n     }\r\n  }\r\n}"
     }
   },
   "packs": {
