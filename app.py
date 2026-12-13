@@ -287,13 +287,21 @@ def register():
 def gamepage():
     if "userid" not in session:
         return redirect("/")
+
+    if not request.args.get('locale'):
+        if "locale" in session:
+            locale = session["locale"]
+        else:
+            locale = "en"
+    else:
+        locale = request.args.get('locale')
     
     json_data = userUtils.get_zoo_from_db_by_userid(data_db, session["userid"])
     tutS = json_data["zoo"]["uObj"]["tutS"]
     tutT = json_data["zoo"]["uObj"]["tutT"]
     token = json_data["token"]
 
-    return render_template("play.html", tutS=tutS, tutT=tutT, userid=session["userid"], token=token)
+    return render_template("play.html", LOCALE=locale, LOCALESTRINGS=langstrings[locale], tutS=tutS, tutT=tutT, userid=session["userid"], token=token)
 
 @app.route("/emulate/<user_id>")
 @auth.login_required
@@ -525,4 +533,5 @@ def error_response(code):
 
 if __name__ == '__main__':
     print(" [+] Running server...")
-    app.run(host=host, port=port, debug=True)
+    FLASK_DEBUG = os.getenv("FLASK_DEBUG") == "1"
+    app.run(host=host, port=port, debug=FLASK_DEBUG)

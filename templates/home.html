@@ -2,14 +2,15 @@
 <html xmlns="http://www.w3.org/1999/xhtml" xml:lang="de" lang="de">
     <head>
         <meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
-                <title>Zoomumba | The hit online game for zoo fans</title>
+                <title>{{LOCALESTRINGS["zoo.website.seo.title"] | safe }}</title>
         <meta name="description" content="Online Games for animal lovers | Zoomumba is an online zoo with zany animals and amazing attractions. Play now and turn your zoo into the #1 animal kingdom!"/>
                 <meta name="keywords" content="ZooMumba, Online games, Online game, OnlineGames, OnlineGame, Zoo, Zoomumba, Zoo Games, Animal game, Animal games, Zoo game, Zoo, Garden, Animal-keeping, Animal park, Zookeeper"/>
         <meta http-equiv="X-UA-Compatible" content="IE=9"/>
         <meta name="google-site-verification" content="jpIZX1h6YkuUz_2u28JTd5moW8Lj1IvzUIvVQYTmun4"/>
                 <link href="{{ SITE.assets_url }}/templates/styles/bgc-1.2.0.min.css" rel="stylesheet" type="text/css" media="screen"/>
-<script type="text/javascript" src="https://ajax.googleapis.com/ajax/libs/jquery/1.8.3/jquery.min.js" charset="UTF-8"></script>
-<script type="text/javascript" src="{{ SITE.assets_url }}/templates/styles/bgc-1.2.0.min.js" charset="UTF-8"></script>
+        <script type="text/javascript" src="https://ajax.googleapis.com/ajax/libs/jquery/1.8.3/jquery.min.js" charset="UTF-8"></script>
+        <script type="text/javascript">var $_jq = jQuery;</script>
+        <script type="text/javascript" src="{{ SITE.assets_url }}/templates/styles/bgc-1.2.0.min.js" charset="UTF-8"></script>
                 <link rel="stylesheet" type="text/css" href="{{ SITE.assets_url }}/templates/styles/mlf.css"/>
         <link rel="shortcut icon" href="{{ SITE.assets_url }}/templates/styles/favicon.ico"/>
                 <script type="text/javascript" src="{{ SITE.assets_url }}/templates/styles/mlf-main.js"></script>
@@ -23,6 +24,10 @@
             background-color: {{SITE.site_background_color}};
         }
         </style>
+        {% endif %}
+
+        {% if SITE.site_snowfall %}
+        <script type="text/javascript" src="{{ SITE.assets_url }}/assets/jsMin/snowfall.js"></script>
         {% endif %}
 
 
@@ -99,23 +104,23 @@
         }
 
         #zoo_extHomeLeftContent {
-        	background: url("{{ SITE.assets_url }}/assets/img/global/{{SITE.site_layout}}bg_ext_left.jpg?__cv=d5b64979e0ada2df4af88226c7430500") no-repeat scroll right top transparent;
+        	background: url("{{ SITE.assets_url }}/assets/img/global/{{SITE.site_layout}}/bg_ext_left.jpg?__cv=d5b64979e0ada2df4af88226c7430500") no-repeat scroll right top transparent;
                     }
 
         #zoo_extHomeCenterContent {
-        	background: url("{{ SITE.assets_url }}/assets/img/global/{{SITE.site_layout}}bg_ext_center.jpg?__cv=187ed811614b754aaded21bcc092e300") no-repeat scroll 0% 0%;
+        	background: url("{{ SITE.assets_url }}/assets/img/global/{{SITE.site_layout}}/bg_ext_center.jpg?__cv=187ed811614b754aaded21bcc092e300") no-repeat scroll 0% 0%;
                     }
 
         #zoo_extHomeLayerCenterContent {
-            background: url("{{ SITE.assets_url }}/assets/img/global/{{SITE.site_layout}}bg_ext_layer_center.jpg?__cv=c020519c01846e28b0ed0f3271012700") no-repeat scroll 0 0 transparent;
+            background: url("{{ SITE.assets_url }}/assets/img/global/{{SITE.site_layout}}/bg_ext_layer_center.jpg?__cv=c020519c01846e28b0ed0f3271012700") no-repeat scroll 0 0 transparent;
         }
 
         #zoo_extHomeRightContent {
-        	background: url("{{ SITE.assets_url }}/assets/img/global/{{SITE.site_layout}}bg_ext_right.jpg?__cv=9a94c60bc8448199721d3c0e72fdf800") no-repeat scroll left top transparent;
+        	background: url("{{ SITE.assets_url }}/assets/img/global/{{SITE.site_layout}}/bg_ext_right.jpg?__cv=9a94c60bc8448199721d3c0e72fdf800") no-repeat scroll left top transparent;
                     }
 
         #zoo_regCenter:hover {
-        	background: url("{{ SITE.assets_url }}/assets/img/global/{{SITE.site_layout}}register_hover.png?__cv=4112bd9898aa4378fb1b4605f3afa100");
+        	background: url("{{ SITE.assets_url }}/assets/img/global/{{SITE.site_layout}}/register_hover.png?__cv=4112bd9898aa4378fb1b4605f3afa100");
         }
 
         #zoo_extSubline {
@@ -123,11 +128,11 @@
                     }
 
         #zoo_extBoardLink:hover {
-        	background: url("{{ SITE.assets_url }}/assets/img/global/{{SITE.site_layout}}btn/btn_ext_right_hov.png?__cv=e94a191363f4d16a1ee1b80430aba900") no-repeat;
+        	background: url("{{ SITE.assets_url }}/assets/img/global/{{SITE.site_layout}}/btn/btn_ext_right_hov.png?__cv=e94a191363f4d16a1ee1b80430aba900") no-repeat;
         }
 
         #zoo_extGameTour:hover {
-        	background: url("{{ SITE.assets_url }}/assets/img/global/{{SITE.site_layout}}btn/btn_ext_left_hov.png?__cv=a8843dd88104deac5fcae34f266e1200") no-repeat;
+        	background: url("{{ SITE.assets_url }}/assets/img/global/{{SITE.site_layout}}/btn/btn_ext_left_hov.png?__cv=a8843dd88104deac5fcae34f266e1200") no-repeat;
         }
 
         #zoo_extGameTourText {
@@ -463,9 +468,9 @@
         <script type="text/javascript">
         var imageList = new Array();
         imageList.push("{{ SITE.assets_url }}/assets/img/global/btn/btn_reg_login_hov.png?__cv=b3fb9d87cc683b9541ff3893468cb100");
-        imageList.push("{{ SITE.assets_url }}/assets/img/global/{{SITE.site_layout}}register_hover.png?__cv=4112bd9898aa4378fb1b4605f3afa100");
-        imageList.push("{{ SITE.assets_url }}/assets/img/global/{{SITE.site_layout}}btn/btn_ext_right_hov.png?__cv=e94a191363f4d16a1ee1b80430aba900");
-        imageList.push("{{ SITE.assets_url }}/assets/img/global/{{SITE.site_layout}}btn/btn_ext_left_hov.png?__cv=a8843dd88104deac5fcae34f266e1200");
+        imageList.push("{{ SITE.assets_url }}/assets/img/global/{{SITE.site_layout}}/register_hover.png?__cv=4112bd9898aa4378fb1b4605f3afa100");
+        imageList.push("{{ SITE.assets_url }}/assets/img/global/{{SITE.site_layout}}/btn/btn_ext_right_hov.png?__cv=e94a191363f4d16a1ee1b80430aba900");
+        imageList.push("{{ SITE.assets_url }}/assets/img/global/{{SITE.site_layout}}/btn/btn_ext_left_hov.png?__cv=a8843dd88104deac5fcae34f266e1200");
         imageList.push("{{ SITE.assets_url }}/assets/img/{{LOCALE}}/btn/submit_hover.png?__cv=2da46a082966fefeed806827c23bd000");
         imageList.push("{{ SITE.assets_url }}/assets/img/{{LOCALE}}/btn/back_hover.png?__cv=3224e459b1171f2c50c23f9139994700");
         imageList.push("{{ SITE.assets_url }}/assets/img/{{LOCALE}}/btn/btn_next_hover.png?__cv=8a4138198a73a3785ea63a2848215b00");
@@ -514,7 +519,7 @@ var lplocaleMEB   = 'CA';
     font: 14px/1.4 Arial, Helvetica, sans-serif;
     text-align: center;
 ">
-   <strong>This is a test server.</strong> Keep in mind that progress will likely be reset later. For more information, please visit our Discord server at <a href="https://discord.gg/ukC5bEnqaC" target="_blank" rel="noopener noreferrer">https://discord.gg/ukC5bEnqaC</a>.
+   <strong>This is a test server.</strong> Keep in mind that progress might be reset later. For more information, please visit our Discord server at <a href="https://discord.gg/ukC5bEnqaC" target="_blank" rel="noopener noreferrer">https://discord.gg/ukC5bEnqaC</a>.
    <button type="button" aria-label="Close" onclick="document.getElementById('testServerNotice').style.display='none';" style="
        position: absolute;
        top: 50%;
@@ -548,6 +553,20 @@ var lplocaleMEB   = 'CA';
                     The nicer your Zoomumba park looks and the more attractions it has, the more visitors will come, making you a bigger profit so you can expand your animal kingdom in this online game. Zoomumba is the perfect game for animal lovers who like playing online!
                 </div>
             </div>
+
+            <div id="forgotPopup" style="position:relative;left:150px;top:70px;width:700px;height:522px;background-image:url({{ SITE.assets_url }}/assets/img/global/layer/error.png);display:none;z-index:10;">
+                <div style="position:absolute;top:20px;right:47px;width:40px;height:40px;cursor:pointer;" onclick="closeLayer('forgotPopup')"></div>
+                <div style="position:absolute;left:75px;top:100px;width:550px;height:280px;overflow:auto;">
+                    We're working on bringing this function back soon! For now, please contact the support team in our Discord server for help.
+                    <br>
+                    <br>
+                    <a href="https://discord.gg/ukC5bEnqaC" target="_blank" rel="noopener noreferrer">https://discord.gg/ukC5bEnqaC</a>
+                </div>
+                <img src="{{ SITE.assets_url }}/assets/img/global/btn_tut_ok.png" alt="OK"
+                    style="position:absolute;left:50%;bottom:60px;transform:translateX(-50%);cursor:pointer;"
+                    onclick="closeLayer('forgotPopup')"/>
+            </div>
+
             <div class="tour" id="tour" style="background-image:url(/assets/img/global/tut_bg.png);">
             <center>
                 <img id="tutitle" src="{{ SITE.assets_url }}/assets/img/{{LOCALE}}/flash/window_headers/header_tutorial.png" alt=""/>
@@ -647,9 +666,6 @@ var lplocaleMEB   = 'CA';
             </a>
             <div id="zoo_contentLogin">
                 <div class="bgc_fbConnect_container_link bgc">
-    <a class="bgc_fbConnect layout2" href="https://web.archive.org/web/20201224223629/https://www.facebook.com/dialog/oauth?client_id=147853578576325&amp;redirect_uri=https%3A%2F%2Fwww.zoomumba.com%2FProjectApi%2FFacebookConnect&amp;scope=email&amp;state=%7B%22authUser%22%3A441%2C%22token%22%3A%2266cSWBXGdR8ANuJlpNqtejmEuNUsFDz1zYAz-5SHKT3B2xvF2UlrPPPukxJ5CYG66FhfWlChlZnbIC2pXJoCYNb-HhX6fISXMzOWBasF7urnbYAmbB9BZij_dztYmCBj9ipIOlJPf56vK3KHLj07WB719Wu04Si8zVTfvDR2TwmvxtU8XE7-xtbDo-CrCmwfyD4Xt58HCE-Eb3J5kwwH9F3u3HcI8eVlJsBzigCa10T9Qm0TO3yXZHvZ3RJJfyhYDJA2B5MlerqjKmUaoDHr5xgMQ5wbzEs7QIepdG3z9GZVSSY3jlraAMHihFB3pd1PF-tnCoqWPOpKRIKydOxNkVBO5GTsojUEkHzRd1JcEbtPIqJOftD1-3jGGSEb4DIvIhB2ASo0a8CdrICmsGNzlj-6cJ-nN3AIFN4oNFqt6CrAphAtBXN-Vs7qfftbgpgXcDcV-r_MxW3h2rBec338pfNTuBlnVP5bC1ssOkrJGtslortczRYkEap75O-A7FLa1JVRjqOw_IZfeSSS%22%7D">
-        <div class="bgc_fbConnect_button bgc_facebookIcon"></div>
-    </a>
 </div>
 <div class="bgcdw_login_container bgc">
 
@@ -678,7 +694,7 @@ var lplocaleMEB   = 'CA';
 </div>
             </fieldset>
             <div class="bgcdw_login_container_remindpassword">
-                <a class="bgcdw_remindpassword" target="_self" href="https://web.archive.org/web/20201224223629/https://accountcenter.bpsecure.com/PasswordReminder?pid=441&amp;lang=en">{{LOCALESTRINGS["zoo.website.forgotPassword"]}}</a>
+                <a class="bgcdw_remindpassword" href="#" onclick="openLayer('forgotPopup'); return false;">{{LOCALESTRINGS["zoo.website.forgotPassword"]}}</a>
             </div>
             <fieldset class="bgcdw_login_form_buttons">
 <input class="bgcdw_button bgcdw_login_form_login" type="submit" value="{{LOCALESTRINGS['zoo.website.loginHeader']}}"><input class="bgcdw_button bgcdw_login_form_register" type="button" onclick="window.location='/?action=externalSignUp';return false;" value="{{LOCALESTRINGS['zoo.website.regHeader']}}">
@@ -838,6 +854,33 @@ This project is an independent community-run project and is not affiliated with 
     </td>
 </tr>
 </table>
+
+{% if SITE.site_snowfall %}
+<div id="stopSnow" style="position:absolute;top:20px;right:20px;background:url({{ SITE.assets_url }}/assets/img/global/stopSnow.png);width:48px;height:46px;cursor:pointer;z-index:10;"></div>
+
+<script type="text/javascript">
+    var snowOn = false;
+
+    function startSnow() {
+        $_jq(document).snowfall({flakeCount: 35, maxSpeed: 7});
+        snowOn = true;
+        $_jq('#stopSnow').css('background', 'url({{ SITE.assets_url }}/assets/img/global/stopSnow.png)');
+    }
+
+    function stopSnow() {
+        $_jq(document).snowfall('clear');
+        snowOn = false;
+        $_jq('#stopSnow').css('background', 'url({{ SITE.assets_url }}/assets/img/global/startSnow.png)');
+    }
+
+    $_jq(document).ready(function () {
+        window.setTimeout(startSnow, 50);
+        $_jq('#stopSnow').click(function () {
+            snowOn ? stopSnow() : startSnow();
+        });
+    });
+</script>
+{% endif %}
  
 <script>
 	function checkMyCookies() {

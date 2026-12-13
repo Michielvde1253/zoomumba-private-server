@@ -1,482 +1,467 @@
 <!DOCTYPE html>
 <html lang="en">
-   <head>
-      <!-- Meta -->
-      <meta charset="utf-8" />
-      <!-- Title and Icon -->
-      <title id="pageTitle">Zoomumba</title>
-      <link rel="shortcut icon" href="{{ SITE.assets_url }}/assets/favicon.ico" />
-      <link rel="icon" type="image/png" href="{{ SITE.assets_url }}/assets/favicon.ico" />
-      <script type="text/javascript" src="{{ SITE.assets_url }}/assets/js/jquery-1.7.1.min.js"></script>
-      <script type="text/javascript" src="{{ SITE.assets_url }}/assets/js/swfobject.js"></script>
-      <link rel="stylesheet" type="text/css" href="{{ SITE.assets_url }}/assets/css/play.css" />
-      <script src="https://kit.fontawesome.com/9184ea9ca6.js" crossorigin="anonymous"></script>
-   </head>
-   <!-- EMBED GAME -->
-   <table class="internalHome" cellpadding="0" cellspacing="0">
-      <tr>
-         <td class="frame-bg-left"></td>
-         <td class="frame-bg-center">
+<head>
+    <meta charset="utf-8" />
+    <title id="pageTitle">{{LOCALESTRINGS["zoo.website.seo.title"] | safe }}</title>
+
+    <link rel="shortcut icon" href="{{ SITE.assets_url }}/assets/favicon.ico" />
+    <link rel="icon" type="image/png" href="{{ SITE.assets_url }}/assets/favicon.ico" />
+
+    <script type="text/javascript" src="{{ SITE.assets_url }}/assets/js/jquery-1.7.1.min.js"></script>
+    <script type="text/javascript" src="{{ SITE.assets_url }}/assets/js/swfobject.js"></script>
+    <script src="https://kit.fontawesome.com/9184ea9ca6.js" crossorigin="anonymous"></script>
+
+    <style type="text/css">
+        html,
+        body,
+        div,
+        form,
+        fieldset,
+        legend,
+        label {
+        margin: 0;
+        padding: 0;
+        }
+
+        table {
+        border-collapse: collapse;
+        border-spacing: 0;
+        }
+
+        th,
+        td {
+        text-align: left;
+        vertical-align: top;
+        }
+
+        img {
+        border: 0;
+        }
+
+        body {
+        font: 12px Arial, sans-serif;
+        font-weight: bold;
+        background-color: {{SITE.site_background_color}};
+        }
+
+        .footer {
+        position: absolute;
+        text-align: center;
+        font-size: 11px;
+        color: #c6a16d;
+        }
+
+        .footer #gl_footer a {
+        text-decoration: none;
+        }
+
+        .footer #gl_footer div {
+        float: left;
+        }
+
+        .footer #gl_footer img {
+        vertical-align: middle;
+        }
+
+        .internalHome .frame-bg-left {
+        background-image: url(./assets/img/global/{{SITE.site_play_layout}}/bg_game_left.png);
+        background-position: top right;
+        background-repeat: no-repeat;
+        width: 50%;
+        }
+
+        .internalHome .frame-bg-center {
+        {% if SITE.site_play_layout %}
+        background-image: url(./assets/img/{{LOCALE}}/bg_game_frame_{{SITE.site_play_layout}}.png);
+        background-repeat: no-repeat;
+        {% else %}
+        background-image: url(./assets/img/{{LOCALE}}/bg_game_frame.png);
+        background-repeat: no-repeat;
+        {% endif %}
+        }
+
+        .internalHome .frame-bg-right {
+        background-image: url(./assets/img/global/{{SITE.site_play_layout}}/bg_game_right.png);
+        background-position: top left;
+        background-repeat: no-repeat;
+        width: 50%;
+        }
+
+        .internalHome .frame-container {
+        position: relative;
+        width: 1260px;
+        height: 853px;
+        }
+
+        .internalHome .client-frame {
+        position: absolute;
+        width: 986px;
+        height: 564px;
+        top: 140px;
+        left: 78px;
+        }
+
+        .internalHome .client-placeholder {
+        margin: 0;
+        position: absolute;
+        top: 50%;
+        -ms-transform: translateY(-50%);
+        transform: translateY(-50%);
+        }
+
+        .internalHome .user-info {
+        position: absolute;
+        top: 125px;
+        left: 160px;
+        }
+
+        .internalHome .socialIcons {
+        position: absolute;
+        top: 117px;
+        left: 840px;
+        }
+
+        .internalHome .socialIcons div {
+        float: left;
+        margin-right: 10px;
+        font-size: 20px;
+        }
+
+        .internalHome .socialIcons div i {
+        color: #fff;
+        background-color: #223057;
+        padding: 5px;
+        border-radius: 5px;
+        }
+
+        .internalHome .footer {
+        position: absolute;
+        text-align: center;
+        top: 706px;
+        width: 1225px;
+        }
+    </style>
+</head>
+<body>
+
+<!-- EMBED GAME -->
+<table class="internalHome" cellpadding="0" cellspacing="0">
+    <tr>
+        <td class="frame-bg-left"></td>
+        <td class="frame-bg-center">
             <div class="frame-container">
-               <div id="flashbench-container" style="background: #3f85c1; position: absolute; top: 0px; left:210px; height:1px; width:1px;"></div>
-               <div class="cobrand"><img id="PartnerCobrandLogo" src="https://pit-835.bpsecure.com/published/cobrands/0_696_1.png" /></div>
-               <div class="user-info"></div>
-               <div class="socialIcons">
-                  <!-- Hide social media icons -->
-                  <!-- <div class="socialIcons-discord"><a href="https://discord.gg/rdpFXhja5Q" target="_blank"><i class="fa-brands fa-discord"></i></a></div> -->
-                  <!--<div class="socialIcons-facebook"><a href="https://www.facebook.com/skyrama/" target="_blank"><i class="fa-brands fa-square-facebook"></i></a></div>-->
-                  <!--<div class="socialIcons-twitter"><a href="https://twitter.com/skyrama_com/" target="_blank"><i class="fa-brands fa-square-twitter"></i></a></div>-->
-                  <!--<div class="socialIcons-youtube"><a href="https://www.youtube.com/bigpoint/" target="_blank"><i class="fa-brands fa-square-youtube"></i></a></div>-->
-               </div>
-               <div class="client-frame">
-                  <div class="payment hidden" id="payment">
-                     <div class="payment-close" id="paymentClose" onclick="hidePayment();"></div>
-                     <div id="paymentIframe"></div>
-                  </div>
-                  <div class="profile hidden" id="profile">
-                     <div class="profile-close" id="profileClose" onclick="hideProfilePage();"></div>
-                     <div id="profileIframe"></div>
-                  </div>
-                  <div id="client-placeholder"
-                     style="margin: 0; position: absolute; top: 50%; -ms-transform: translateY(-50%); transform: translateY(-50%); left: 40%;">
-                     <div style="text-align: center"><a href="https://www.adobe.com/go/getflashplayer" target="_blank"><img
-                        src="{{ SITE.assets_url }}/assets/img/global/get_flash.jpg"></a>
-                     </div>
-                  </div>
-               </div>
-               <div class="banner">
-                  <!-- affiliateBanner: banner disabled -->
-               </div>
-               <div class="footer">
-                  <!--gl footer-->
-                  <div id="gl_footer">
-                     &copy; Bigpoint
-                     &nbsp;·&nbsp;
-                     All rights reserved
-                     &nbsp;·&nbsp;
-                     This game is fan-made and is in no way affiliated to Bigpoint GmbH.
-                     &nbsp;·&nbsp;
-                     <a class="gl_footer_element_link" id="gl_footer_element_link_logo" href="https://www.bigpoint.net/" target="_blank"><img class="gl_footer_element_image" id="gl_footer_element_image_logo" src="https://pit-835.bpsecure.com/published/globalfooter/bigpoint_logo_light.png" alt=""/></a>
-                  </div>
-               </div>
+                <div id="flashbench-container" style="background: #3f85c1; position: absolute; top: 0px; left: 210px; height: 1px; width: 1px;"></div>
+
+                <div class="cobrand">
+                    <img id="PartnerCobrandLogo" src="https://pit-835.bpsecure.com/published/cobrands/0_441_1.png" />
+                </div>
+
+                <div class="user-info"></div>
+
+                <!-- Social media icons are hidden -->
+                <div class="socialIcons"></div>
+
+                <div class="client-frame">
+                    <div class="payment hidden" id="payment">
+                        <div class="payment-close" id="paymentClose" onclick="hidePayment();"></div>
+                        <div id="paymentIframe"></div>
+                    </div>
+
+                    <div class="profile hidden" id="profile">
+                        <div class="profile-close" id="profileClose" onclick="hideProfilePage();"></div>
+                        <div id="profileIframe"></div>
+                    </div>
+
+                    <div id="client-placeholder"
+                         style="margin: 0; position: absolute; top: 50%; -ms-transform: translateY(-50%); transform: translateY(-50%); left: 40%;">
+                        <div style="text-align: center">
+                            <a href="https://www.adobe.com/go/getflashplayer" target="_blank">
+                                <img src="{{ SITE.assets_url }}/assets/img/global/get_flash.jpg">
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Affiliate banner disabled -->
+                <div class="banner"></div>
+
+                <div class="footer">
+                    <div id="gl_footer">
+                        &copy; Bigpoint
+                        &nbsp;·&nbsp;
+                        All rights reserved
+                        &nbsp;·&nbsp;
+                        This game is fan-made and is in no way affiliated to Bigpoint GmbH.
+                        &nbsp;·&nbsp;
+                        <a class="gl_footer_element_link" id="gl_footer_element_link_logo" href="https://www.bigpoint.net/" target="_blank">
+                            <img class="gl_footer_element_image" id="gl_footer_element_image_logo" src="https://pit-835.bpsecure.com/published/globalfooter/bigpoint_logo_light.png" alt="" />
+                        </a>
+                    </div>
+                </div>
             </div>
-         </td>
-         <td class="frame-bg-right"></td>
-      </tr>
-   </table>
-   </div>
-   <script type="text/javascript">
-      //<![CDATA[
-      var flashVars = {
-          uId: '{{userid}}',
-          token: '{{token}}',
-          apiHost: '{{ SITE.api_host }}',
-          cdnHost: '{{ SITE.cdn_host }}',
-          locale: 'cs',
-          preCv: 'largeplanes', // Don't remove this, it will make the preloader disappear. Please DON'T ASK ME WHY, just do it xDD
-          isHTTPS: '{{ SITE.is_https|int }}',
-          eventStreamContext: "",
-          openSocial: 0,
-          ssoUser: 0,
-          friendInvite: 0,
-          logging: 0,
-	      tutS: '{{tutS}}',
-          tutT: '{{tutT}}',
-          width: 987,
-          height: 566
-      };
-      
-      var flashParams = {
-          menu: 'false',
-          scale: 'noScale',
-          allowFullscreen: 'true',
-          allowScriptAccess: 'always',
-          bgcolor: '#FFFFFF',
-	  wmode: 'transparent'
-      };
-      
-      var flashAttributes = {
-          id: 'Skyrama_Flash',
-          name: 'Skyrama_Flash_Name'
-      };
-      
-      swfobject.embedSWF('/assets/swf/Zoomumba{{ SITE.swf_suffix }}.swf', 'client-placeholder', '100%', '100%', '10.2.0', '/assets/js/expressInstall.swf', flashVars, flashParams, flashAttributes);
-      
-      function hideClient() {
-          $('#client-content').css("visibility", "hidden");
-          $('#client-content').css("top", "-1000px");
-      }
-      
-      function showClient() {
-          $('#client-content').css("visibility", "visible");
-          $('#client-content').css("top", "0px");
-      }
-      
-      function fixClient() {
-          showClient();
-          $('#client-content').css("width", "100%");
-          $('#client-content').css("height", "100%");
-          $('#client-placeholder').css("width", "100%");
-          $('#client-placeholder').css("height", "100%");
-      }
-      
-      function closeDlLayer() {
-          $('#downloadStandaloneClientOverlay').css("visibility", "hidden");
-      }
-      
-      function openPayment(sub) {
-      
-      
-          hideClient();
-          $('#paymentIframe').empty();
-      
-          var paymentIframe = jQuery('<iframe />');
-          paymentIframe.css('width', '1000px');
-          paymentIframe.css('height', '600px');
-          paymentIframe.attr('marginheight', '0');
-          paymentIframe.attr('marginwidth', '0');
-          paymentIframe.attr('frameborder', '0');
-          paymentIframe.attr('allowTransparency', 'true');
-          paymentIframe.attr('src', '/?action=internalPayment&iframe=1&sub=' + sub);
-      
-          $('#paymentIframe').append(paymentIframe);
-      
-          $('#payment').removeClass('hidden');
-      
-      }
-      
-      function hidePayment() {
-          $('#payment').addClass('hidden');
-      
-          showClient();
-      
-          document.getElementById('Skyrama_Flash').onPaymentFinished();
-      }
-      
-      function openPaymentDiscount(paymentUrl) {
-      
-          hideClient();
-          $('#paymentIframe').empty();
-          var paymentIframe = jQuery('<iframe />');
-          paymentIframe.css('width', '1000px');
-          paymentIframe.css('height', '600px');
-          paymentIframe.attr('marginheight', '0');
-          paymentIframe.attr('marginwidth', '0');
-          paymentIframe.attr('frameborder', '0');
-          paymentIframe.attr('allowTransparency', 'true');
-          paymentIframe.attr('src', paymentUrl);
-          $('#paymentIframe').append(paymentIframe);
-          $('#payment').removeClass('hidden');
-      
-      
-      }
-      
-      function openProfilePage() {
-          /*
-          hideClient();
-      
-          $('#profileIframe').empty();
-      
-          var profileIframe = jQuery('<iframe />');
-          profileIframe.css('width', '1000px');
-          profileIframe.css('height', '600px');
-          profileIframe.attr('marginheight', '0');
-          profileIframe.attr('marginwidth', '0');
-          profileIframe.attr('frameborder', '0');
-          profileIframe.attr('allowTransparency', 'true');
-          profileIframe.attr('src', '/?action=internalProfile');
-      
-          $('#profileIframe').append(profileIframe);
-      
-          $('#profile').removeClass('hidden');
-          */
-      
-          // New SAS Account Center, now a new tab and not an iframe
-          window.open('/?action=internalProfile');
-      }
-      
-      function hideProfilePage() {
-          /*
-          $('#profile').addClass('hidden');
-      
-          showClient();
-          */
-      }
-      
-      /*SLAYER.init(
-          {
-              jQueryLibrary: jQuery,
-              //gameId: 696,
-              gameId: 696,
-              affiliateId: 829,
-              gameTitle: 'Skyrama',
-              dispatcherUrl: '/slayer/dispatcher.php',
-              hideClient: {
-                  container: 'Skyrama_Flash',
-                  imageUrl: 'https://airville-696.bpsecure.com/style/global/slayer/bg.png?__cv=b6d45a3f5997a634068d82a71994d900'
-                  },
-              invite: {
-                  buddyList: false,
-                  renderTarget: 'overlay',
-                  language: 'nl',
-                  shareUrl: false,
-                  defaultTab: 'Invite',
-                  facebookTab: false,
-                  friendSearch: {
-                      enable: false,
-                      endpoint: '',
-                      url: ''
-                  },
-                  currentUsername: 'michielvde'
-              }
-          }
-          );
-      */
-      // Compat functions
-      function onLogout() {
-          window.location.href = "/logout";
-      }
-      
-      function createPaymentSession() {
-          openPayment();
-      }
-      
-      function onAddCashButton() {
-          openPayment();
-      }
-      
-      function param(initValue) {
-          this.value = initValue;
-      }
-      
-      function calcWindowSize(winW, winH) {
-          winW.value = 800;
-          winH.value = 600;
-          if (document.body && document.body.offsetWidth) {
-              winW.value = document.body.offsetWidth;
-              winH.value = document.body.offsetHeight;
-          }
-          if (document.compatMode == 'CSS1Compat' && document.documentElement
-              && document.documentElement.offsetWidth) {
-              winW.value = document.documentElement.offsetWidth;
-              winH.value = document.documentElement.offsetHeight;
-          }
-          if (window.innerWidth && window.innerHeight) {
-              winW.value = window.innerWidth;
-              winH.value = window.innerHeight;
-          }
-      }
-      
-      function showErrorPopup(url, containerName, addCloseButton, wndWidth, wndHeight, doScrolling, onCloseCallback) {
-          var iframeContainer = document.getElementById(containerName);
-      
-          if (undefined != iframeContainer) {
-              window.document.body.removeChild(iframeContainer);
-          }
-      
-          var containerWidth = wndWidth;
-          var containerHeight = wndHeight;
-      
-          var winW = new param();
-          var winH = new param();
-          calcWindowSize(winW, winH);
-      
-          var marginX = (winW.value - wndWidth) / 2;
-          if (marginX < 0)
-              marginX = 0;
-          var marginY = (winH.value - wndHeight) / 2;
-          //marginY += 100;
-          if (marginY < 20)
-              marginY = 20;
-      
-          iframeContainer = document.createElement('div');
-          iframeContainer.id = containerName;
-          iframeContainer.style.position = "absolute";
-          iframeContainer.style.width = containerWidth + 'px';
-          iframeContainer.style.height = containerHeight + 'px';
-          iframeContainer.style.left = marginX + 'px';
-          iframeContainer.style.top = marginY + 'px';
-          iframeContainer.style.zIndex = "10";
-          iframeContainer.style.backgroundColor = "#DDDDDD";
-      
-          window.document.body.appendChild(iframeContainer);
-      
-          if (addCloseButton) {
-              var closeButton = document.createElement('a');
-              closeButton.style.zIndex = "20";
-              closeButton.className = 'closebox';
-              closeButton.href = '';
-      
-              closeButton.style.display = 'block';
-              closeButton.style.position = 'absolute';
-              closeButton.style.top = '-15px';
-              closeButton.style.right = '-15px';
-              closeButton.style.overflow = 'hidden';
-              closeButton.style.textIndent = '-999em';
-              closeButton.style.width = '30px';
-              closeButton.style.height = '30px';
-              closeButton.style.background = 'transparent url(https://airville-696.bpsecure.com/assets/img/closebox.png?__cv=f2aace763cfcc4d6f3427a8a0842e500) no-repeat top right';
-      
-              closeButton.onclick = function () {
-                  showClient();
-                  window.document.body.removeChild(iframeContainer);
-                  if (onCloseCallback)
-                      onCloseCallback.call(null);
-                  return false;
-              };
-              var closeText = document.createTextNode('Close');
-              closeButton.appendChild(closeText);
-              iframeContainer.appendChild(closeButton);
-          }
-      
-          var progressBarWidth = 220;
-          var progressBarHeight = 19;
-          var progressBar = document.createElement('img');
-          progressBar.id = "popupProgress";
-          progressBar.src = "https://airville-696.bpsecure.com/style/global/ajax-loader.gif?__cv=57ca1a2085d82f0574e3ef740b9a5e00";
-          progressBar.style.position = "absolute";
-          progressBar.style.display = "block";
-          progressBar.style.left = Math.round(containerWidth / 2
-              - progressBarWidth / 2)
-              + 'px';
-          progressBar.style.top = Math.round(containerHeight / 2
-              - progressBarHeight / 2)
-              + 'px';
-          progressBar.style.width = progressBarWidth + 'px';
-          progressBar.style.height = progressBarHeight + 'px';
-          progressBar.style.zIndex = "11";
-          iframeContainer.appendChild(progressBar);
-      
-          var theIframe = document.createElement('iframe');
-      
-          theIframe.id = containerName + 'Iframe';
-          theIframe.name = containerName + 'Iframe';
-          theIframe.frameborder = 0;
-          theIframe.border = 0;
-          if (doScrolling)
-              theIframe.scrolling = 'auto';
-          else
-              theIframe.scrolling = 'no';
-          theIframe.style.width = '100%';
-          theIframe.style.height = '100%';
-          theIframe.style.display = 'block';
-          theIframe.style.margin = '0';
-          theIframe.style.padding = '0';
-          theIframe.style.zIndex = "12";
-          theIframe.style.position = "absolute";
-          theIframe.style.border = '0';
-          theIframe.src = url;
-      
-          iframeContainer.appendChild(theIframe);
-      }
-      
-      function onError() {
-          hideClient();
-          // Show toolbox error
-          showErrorPopup('/error/', 'errorContainer', false, 600, 400, false, null);
-      }
-      
-      function sendJSONRequest(url, paramD, paramT) {
-          jQuery.get(
-              url,
-              { d: paramD, t: paramT },
-              function (data) {
-                  try {
-                      var flash = document.getElementById("Skyrama_Flash");
-                      flash.onExternalResult(data);
-                  }
-                  catch (err) {
-                      //txt="There was an error on this page.\n\n";
-                      //txt+="Error description: " + err + "\n\n";
-                      //txt+="Click OK to continue.\n\n";
-                      //alert(txt);
-                  }
-              }
-          );
-      }
-      
-      function createFlashBenchmark() {
-          return true;
-          /*
-          if ($('#flashbench-container').length <= 0) return; //benchmark was already done for this user.
-          
-          // detect flash player version
-          var plugin = false;
-          var playerVersion = [0,0,0];
-          var d = null;
-      
-          if (typeof navigator.plugins != "undefined" && typeof navigator.plugins["Shockwave Flash"] == "object") {
-              d = navigator.plugins["Shockwave Flash"].description;
-              if (d && !(typeof navigator.mimeTypes != "undefined" && navigator.mimeTypes["application/x-shockwave-flash"] && !navigator.mimeTypes["application/x-shockwave-flash"].enabledPlugin)) {
-                  plugin = true;
-                  d = d.replace(/^.*\s+(\S+\s+\S+$)/, "$1");
-                  playerVersion[0] = parseInt(d.replace(/^(.*)\..*$/, "$1"), 10); //major version
-                  playerVersion[1] = parseInt(d.replace(/^.*\.(.*)\s.*$/, "$1"), 10); //minor version
-                  playerVersion[2] = /[a-zA-Z]/.test(d) ? parseInt(d.replace(/^.*[a-zA-Z]+(.*)$/, "$1"), 10) : 0; //rev
-              }
-          } else if (typeof window.ActiveXObject != "undefined") {
-              try {
-                  var a = new ActiveXObject("ShockwaveFlash.ShockwaveFlash");
-      
-                  if (a) {
-                      d = a.GetVariable("$version");
-                      if (d) {
-                          plugin = true;
-                          d = d.split(" ")[1].split(",");
-                          playerVersion = [parseInt(d[0], 10), parseInt(d[1], 10), parseInt(d[2], 10)];
-                      }
-                  }
-              } catch(e) {}
-          }
-          
-          if (plugin && playerVersion[0] >= 11){
-                 appendBenchmark();
-          } else {
-              // do ajax call to save stuff
-              jQuery.post(
-                  '/benchmark.php',
-                  {
-                      os: navigator.userAgent,
-                      fpVersion: playerVersion[0] + '.' + playerVersion[1] + '.' + playerVersion[2]
-                  }
-              );
-          }
-          */
-      }
-      
-      function appendBenchmark() {
-          return true;
-          /*
-          var benchRoot = jQuery('<div>');
-          benchRoot.attr('id', 'flashbench-root');
-      
-          jQuery('#flashbench-container').append(benchRoot);
-      
-          swfobject.embedSWF(
-                                     'https://airville-696.bpsecure.com/data/profiling/bench_fp11_new.swf?__cv=987232d0100abb00eddfb51302cc7b00',
-                      'flashbench-root', 
-                      '100%', '100%', 
-                      '11.0.0', 
-                      'https://airville-696.bpsecure.com/js/expressInstall.swf?__cv=7b65fbfaec8b2955090389af60646e00',
-                      {}, 
-                      {bgColor:'#3f85c1', wmode:'gpu', allowscriptaccess:'always', menu:'false'}, 
-                      {id: 'Skyrama_Flash_Bench',name: 'Skyrama_Flash_Bench_Name'}
-                  );
-          */
-      }
-      
-      function showFlashBenchmark() {
-          //jQuery('#flashbench-container').css('width', '100px');
-          //jQuery('#flashbench-container').css('height', '100px');
-      }
-      
-      function destroyFlashBenchmark() {
-          //jQuery('#flashbench-container').css('width', '1px');
-          //jQuery('#flashbench-container').css('height', '1px');
-          //jQuery('#flashbench-container').empty();
-      }
-          //]]>
-      
-   </script>
-   </body>
+        </td>
+        <td class="frame-bg-right"></td>
+    </tr>
+</table>
+
+<script type="text/javascript">
+
+// game embed
+
+var flashVars = {
+    uId: '{{userid}}',
+    token: '{{token}}',
+    apiHost: '{{ SITE.api_host }}',
+    cdnHost: '{{ SITE.cdn_host }}',
+    locale: 'cs',
+    preCv: 'largeplanes', // Don't remove this, it makes the preloader disappear. DON'T ASK ME WHY, just do it xD
+    isHTTPS: '{{ SITE.is_https|int }}',
+    eventStreamContext: "",
+    openSocial: 0,
+    ssoUser: 0,
+    friendInvite: 0,
+    logging: 0,
+    tutS: '{{tutS}}',
+    tutT: '{{tutT}}',
+    width: 987,
+    height: 566
+};
+
+var flashParams = {
+    menu: 'false',
+    scale: 'noScale',
+    allowFullscreen: 'true',
+    allowScriptAccess: 'always',
+    bgcolor: '#FFFFFF',
+    wmode: 'transparent'
+};
+
+var flashAttributes = {
+    id: 'Skyrama_Flash',
+    name: 'Skyrama_Flash_Name'
+};
+
+swfobject.embedSWF(
+    '/assets/swf/Zoomumba{{ SITE.swf_suffix }}.swf',
+    'client-placeholder',
+    '100%', '100%',
+    '10.2.0',
+    '/assets/js/expressInstall.swf',
+    flashVars, flashParams, flashAttributes
+);
+
+
+// client stuff
+
+function hideClient() {
+    $('#client-content').css({ visibility: 'hidden', top: '-1000px' });
+}
+
+function showClient() {
+    $('#client-content').css({ visibility: 'visible', top: '0px' });
+}
+
+function fixClient() {
+    showClient();
+    $('#client-content').css({ width: '100%', height: '100%' });
+    $('#client-placeholder').css({ width: '100%', height: '100%' });
+}
+
+function closeDlLayer() {
+    $('#downloadStandaloneClientOverlay').css('visibility', 'hidden');
+}
+
+
+// payment overlay
+
+function showPaymentFrame(src) {
+    hideClient();
+    $('#paymentIframe').empty();
+
+    var paymentIframe = jQuery('<iframe />');
+    paymentIframe.css({ width: '1000px', height: '600px' });
+    paymentIframe.attr({
+        marginheight: '0',
+        marginwidth: '0',
+        frameborder: '0',
+        allowTransparency: 'true',
+        src: src
+    });
+
+    $('#paymentIframe').append(paymentIframe);
+    $('#payment').removeClass('hidden');
+}
+
+function openPayment(sub) {
+    showPaymentFrame('/?action=internalPayment&iframe=1&sub=' + sub);
+}
+
+function openPaymentDiscount(paymentUrl) {
+    showPaymentFrame(paymentUrl);
+}
+
+function hidePayment() {
+    $('#payment').addClass('hidden');
+    showClient();
+    document.getElementById('Skyrama_Flash').onPaymentFinished();
+}
+
+
+/* ------------------------------------------------------------------
+ * Profile page
+ * ------------------------------------------------------------------ */
+
+function openProfilePage() {
+    window.open('/?action=internalProfile');
+}
+
+function hideProfilePage() {
+}
+
+
+// other things
+
+function onLogout() {
+    window.location.href = '/logout';
+}
+
+function createPaymentSession() {
+    openPayment();
+}
+
+function onAddCashButton() {
+    openPayment();
+}
+
+function sendJSONRequest(url, paramD, paramT) {
+    jQuery.get(url, { d: paramD, t: paramT }, function (data) {
+        try {
+            document.getElementById('Skyrama_Flash').onExternalResult(data);
+        } catch (err) {
+        }
+    });
+}
+
+function param(initValue) {
+    this.value = initValue;
+}
+
+function calcWindowSize(winW, winH) {
+    winW.value = 800;
+    winH.value = 600;
+
+    if (document.body && document.body.offsetWidth) {
+        winW.value = document.body.offsetWidth;
+        winH.value = document.body.offsetHeight;
+    }
+    if (document.compatMode == 'CSS1Compat' && document.documentElement
+        && document.documentElement.offsetWidth) {
+        winW.value = document.documentElement.offsetWidth;
+        winH.value = document.documentElement.offsetHeight;
+    }
+    if (window.innerWidth && window.innerHeight) {
+        winW.value = window.innerWidth;
+        winH.value = window.innerHeight;
+    }
+}
+
+// error popups
+
+function showErrorPopup(url, containerName, addCloseButton, wndWidth, wndHeight, doScrolling, onCloseCallback) {
+    var iframeContainer = document.getElementById(containerName);
+
+    if (undefined != iframeContainer) {
+        window.document.body.removeChild(iframeContainer);
+    }
+
+    var layerWidth = 700;
+    var layerHeight = 522;
+
+    var winW = new param();
+    var winH = new param();
+    calcWindowSize(winW, winH);
+
+    var marginX = Math.max((winW.value - layerWidth) / 2, 0);
+    var marginY = Math.max((winH.value - layerHeight) / 2, 20);
+
+    iframeContainer = document.createElement('div');
+    iframeContainer.id = containerName;
+    iframeContainer.style.position = 'absolute';
+    iframeContainer.style.width = layerWidth + 'px';
+    iframeContainer.style.height = layerHeight + 'px';
+    iframeContainer.style.left = marginX + 'px';
+    iframeContainer.style.top = marginY + 'px';
+    iframeContainer.style.zIndex = '10';
+    iframeContainer.style.backgroundImage = 'url({{ SITE.assets_url }}/assets/img/global/layer/error.png)';
+
+    window.document.body.appendChild(iframeContainer);
+
+    function closePopup() {
+        showClient();
+        window.document.body.removeChild(iframeContainer);
+        if (onCloseCallback) {
+            onCloseCallback.call(null);
+        }
+    }
+
+    var textArea = document.createElement('div');
+    textArea.style.position = 'absolute';
+    textArea.style.left = '75px';
+    textArea.style.top = '100px';
+    textArea.style.width = '550px';
+    textArea.style.height = '280px';
+    textArea.style.overflow = 'hidden';
+    iframeContainer.appendChild(textArea);
+
+    var theIframe = document.createElement('iframe');
+    theIframe.id = containerName + 'Iframe';
+    theIframe.name = containerName + 'Iframe';
+    theIframe.frameborder = 0;
+    theIframe.border = 0;
+    theIframe.setAttribute('allowTransparency', 'true');
+    theIframe.scrolling = doScrolling ? 'auto' : 'no';
+    theIframe.style.width = '100%';
+    theIframe.style.height = '100%';
+    theIframe.style.display = 'block';
+    theIframe.style.margin = '0';
+    theIframe.style.padding = '0';
+    theIframe.style.border = '0';
+    theIframe.style.background = 'transparent';
+    theIframe.src = url;
+    textArea.appendChild(theIframe);
+
+    if (addCloseButton) {
+        // Close button
+        var closeArea = document.createElement('div');
+        closeArea.style.position = 'absolute';
+        closeArea.style.top = '20px';
+        closeArea.style.right = '47px';
+        closeArea.style.width = '40px';
+        closeArea.style.height = '40px';
+        closeArea.style.cursor = 'pointer';
+        closeArea.onclick = closePopup;
+        iframeContainer.appendChild(closeArea);
+
+        // OK button
+        var okButton = document.createElement('img');
+        okButton.src = '{{ SITE.assets_url }}/assets/img/global/btn_tut_ok.png';
+        okButton.alt = 'OK';
+        okButton.style.position = 'absolute';
+        okButton.style.left = '50%';
+        okButton.style.bottom = '60px';
+        okButton.style.transform = 'translateX(-50%)';
+        okButton.style.cursor = 'pointer';
+        okButton.onclick = closePopup;
+        iframeContainer.appendChild(okButton);
+    }
+}
+
+function onError() {
+    hideClient();
+    showErrorPopup('/error/', 'errorContainer', false, 600, 400, false, null);
+}
+
+</script>
+
+</body>
 </html>
