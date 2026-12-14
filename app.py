@@ -1,7 +1,7 @@
 #######################
 # Import server stuff #
 #######################
-from bundle import TEMPLATES_DIR, STUB_DIR, STYLES_DIR, ASSETS_DIR
+from bundle import TEMPLATES_DIR, STUB_DIR, STYLES_DIR, ASSETS_DIR, IMG_DIR
 from commands import *
 from utils import constantsUtils, configUtils, expansionUtils, siteConfig, playfieldUtils, managementCenterUtils
 import utils.zooErrors as zooErrors
@@ -367,8 +367,12 @@ def crossdomain():
 @app.route("/assets/<path:path>")
 def static_assets_loader(path):
     return send_from_directory(ASSETS_DIR, path)
-    
 
+# not sure why, but some assets are loaded from /img/ instead of /assets/img/ by the client
+@app.route("/img/<path:path>")
+def static_img_loader(path):
+    return send_from_directory(IMG_DIR, path)
+    
 @app.route("/templates/styles/<path:path>")
 def styles(path):
     return send_from_directory(STYLES_DIR, path)
