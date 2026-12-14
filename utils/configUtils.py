@@ -10,6 +10,7 @@ _base_config = None
 
 # config with affectedActions applied for events
 _full_config = None
+_full_config_for_tutorial = None # without shopOrder changes, because event items mess it up
 _active_event_ids = None
 
 SHOP_SECTIONS = {
@@ -37,10 +38,7 @@ def get_active_events(config_data):
 
     return active_events
 
-
-def apply_events(config_data, events):
-    shop_additions = {section: {} for section in SHOP_SECTIONS}
-
+def apply_themes(config_data, events):
     for event in events:
         actions = json.loads(event["affectedActions"])
 
@@ -49,6 +47,12 @@ def apply_events(config_data, events):
             if "theme" not in config_data:
                 config_data["theme"] = {}
             config_data["theme"].update(theme)
+
+def apply_event_items(config_data, events):
+    shop_additions = {section: {} for section in SHOP_SECTIONS}
+
+    for event in events:
+        actions = json.loads(event["affectedActions"])
 
         for section in SHOP_SECTIONS:
             items = actions.get(section)
@@ -79,6 +83,30 @@ def apply_events(config_data, events):
         ]
         tabs[tab_index] = new_entries + existing
 
+def refresh_config(base, events, event_ids):
+        global _full_config, _full_config_for_tutorial, _active_event_ids
+
+        config = copy.deepcopy(base)
+        apply_themes(config, events)
+        _full_config_for_tutorial = copy.deepcopy(config)
+        apply_event_items(config, events)
+        _full_config_for_tutorial["shopOrder"] = copy.deepcopy(config["shopOrder"]) # shopOrder needs to be the config with event items, because it doesn't get refreshed by the client
+        _full_config = config
+        _active_event_ids = event_ids
+
+def is_event_active():
+    global _full_config, _active_event_ids
+
+    base = load_base_config()
+    events = get_active_events(base)
+    event_ids = tuple(str(event.get("eventId")) for event in events)
+
+    if _full_config is None or event_ids != _active_event_ids:
+        refresh_config(base, events, event_ids)
+
+    if not events:
+        return False
+    return True
 
 def get_config():
     global _full_config, _active_event_ids
@@ -91,9 +119,21 @@ def get_config():
         return base
 
     if _full_config is None or event_ids != _active_event_ids:
-        config = copy.deepcopy(base)
-        apply_events(config, events)
-        _full_config = config
-        _active_event_ids = event_ids
+        refresh_config(base, events, event_ids)
 
     return _full_config
+
+def get_config_for_tutorial():
+    global _full_config, _full_config_for_tutorial, _active_event_ids
+
+    base = load_base_config()
+    events = get_active_events(base)
+    event_ids = tuple(str(event.get("eventId")) for event in events)
+
+    if not events:
+        return base
+
+    if _full_config is None or event_ids != _active_event_ids:
+        refresh_config(base, events, event_ids)
+
+    return _full_config_for_tutorial

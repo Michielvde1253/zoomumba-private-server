@@ -1,4 +1,5 @@
 import time
+import utils.configUtils as configUtils
 
 # Copied from field.fia
 empty_cage = {"id":-1,"uId":0,"fId":0,"cId":1,"sId":0,"act":0,"level":1,"x":34,"y":84,"r":0,"male":0,"female":0,"child":0,"build":1605824682,"breed":0,"clean":0,"feed":0,"water":0,"cuddle":0,"sick":0,"health":0,"sfeed":0,"eventId":0,"evEnd":0,"drops":{"cu":{"col":0,"eItem":0,"eCol":0},"cl":{"col":{"id":244,"amount":1},"eItem":0,"eCol":0},"wa":{"col":0,"eItem":0,"eCol":0},"fe":{"col":0,"pp":2,"pl":0,"eItem":0,"eCol":0},"sf":{"col":0,"pp":2,"pl":0,"eItem":0},"pf":{"col":0,"pp":2,"pl":0,"eItem":0},"hl":{"pp":2,"pl":0},"sh":{"pp":3,"pl":0},"eb":{"pp":2,"pl":0},"db":{"pp":2,"pl":0}}}
@@ -89,6 +90,9 @@ def handle_tutorialRs(request, user_id, obj, json_data, config_data):
         new_cage["health"] = current_time + config_data_for_species["healthTime"] - 10
 
         json_data["fObj"]["cages"][current_field_id]["107"] = new_cage
+
+        if configUtils.is_event_active():
+            obj["gameItems"] = config_data["gameItems"]
 
     if request["s"] == 9:
         # Set entrance fee to 500
